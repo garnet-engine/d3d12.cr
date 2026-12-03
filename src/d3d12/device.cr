@@ -262,6 +262,22 @@ module D3D12
       check(hr, "ID3D12Device::CheckFeatureSupport")
       {data.support1, data.support2}
     end
+
+    # The number of quality levels for *sample_count* samples per pixel of
+    # *format*, from `CheckFeatureSupport(D3D12_FEATURE_MULTISAMPLE_QUALITY_LEVELS)`;
+    # 0 when the device cannot render *format* with that many samples.
+    def multisample_quality_levels(format : Format, sample_count : Int) : UInt32
+      data = LibD3D12::FeatureDataMultisampleQualityLevels.new(format: format, sample_count: sample_count.to_u32)
+      hr = vcall(VTable::Device::CheckFeatureSupport, Proc(Void*, Feature, Void*, UInt32, Int32),
+        Feature::MultisampleQualityLevels, pointerof(data).as(Void*), sizeof(LibD3D12::FeatureDataMultisampleQualityLevels).to_u32)
+      return 0_u32 if hr < 0
+      data.num_quality_levels
+    end
+
+    # Whether *format* renders with *sample_count* samples per pixel.
+    def multisample?(format : Format, sample_count : Int) : Bool
+      sample_count == 1 || multisample_quality_levels(format, sample_count) > 0
+    end
   end
 
   # The interface pointer of *object*, or null.

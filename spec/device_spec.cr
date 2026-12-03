@@ -13,6 +13,11 @@ require "./spec_helper"
       device.descriptor_increment(D3D12::DescriptorHeapType::Rtv).should be > 0
       support1, _ = device.format_support(D3D12::Format::R8G8B8A8Unorm)
       support1.render_target?.should be_true
+      # Feature level 11 devices render 4x MSAA in every render target format.
+      device.multisample_quality_levels(D3D12::Format::R8G8B8A8Unorm, 4).should be > 0
+      device.multisample?(D3D12::Format::D32Float, 4).should be_true
+      device.multisample?(D3D12::Format::R8G8B8A8Unorm, 1).should be_true
+      device.multisample_quality_levels(D3D12::Format::R8G8B8A8Unorm, 64).should eq(0)
       device.release
       device.released?.should be_true
       expect_raises(D3D12::ReleasedError) { device.create_fence }

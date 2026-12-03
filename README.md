@@ -84,7 +84,7 @@ serializer's message.
 
 | Area | API |
 | --- | --- |
-| Devices | `Factory` (`CreateDXGIFactory2`, `EnumAdapters1`, `EnumWarpAdapter`, tearing support), `Adapter`, `Device.create`, `D3D12.enable_debug_layer`, `InfoQueue` messages |
+| Devices | `Factory` (`CreateDXGIFactory2`, `EnumAdapters1`, `EnumWarpAdapter`, tearing support), `Adapter`, `Device.create`, format support and multisample quality levels, `D3D12.enable_debug_layer`, `InfoQueue` messages |
 | Submission | `CommandQueue` (execute, signal, wait, timestamp frequency), `CommandAllocator`, `GraphicsCommandList`, `Fence` with Win32 `Event` waits |
 | Descriptors | `DescriptorHeap` (CBV/SRV/UAV, sampler, RTV, DSV) with CPU/GPU handle arithmetic; RTV, DSV, SRV, UAV, CBV and sampler creation; `copy_descriptors` |
 | Root signatures | `RootSignatureDesc` with descriptor tables, root constants, root CBV/SRV/UAV and static samplers, serialized with `D3D12SerializeRootSignature` |

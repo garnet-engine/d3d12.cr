@@ -1,0 +1,5 @@
+name: d3d12
+version: 0.1.0
+crystal: ">= 1.19.1"
+license: MIT
+description: Direct3D 12, DXGI and D3DCompile bindings with idiomatic Crystal wrappers (Windows)

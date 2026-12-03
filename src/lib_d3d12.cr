@@ -612,6 +612,14 @@ lib LibD3D12
     support2 : D3D12::FormatSupport2
   end
 
+  # `D3D12_FEATURE_DATA_MULTISAMPLE_QUALITY_LEVELS`.
+  struct FeatureDataMultisampleQualityLevels
+    format : D3D12::Format
+    sample_count : UInt32
+    flags : Int32
+    num_quality_levels : UInt32
+  end
+
   # Debug layer
 
   struct Message

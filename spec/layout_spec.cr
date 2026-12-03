@@ -49,6 +49,7 @@ describe "LibD3D12 layouts" do
     sizeof(LibD3D12::ComputePipelineStateDesc).should eq(56)
     sizeof(LibD3D12::Viewport).should eq(24)
     sizeof(LibD3D12::FeatureDataFormatSupport).should eq(12)
+    sizeof(LibD3D12::FeatureDataMultisampleQualityLevels).should eq(16)
     sizeof(LibD3D12::Message).should eq(32)
     sizeof(LibD3D12::ShaderMacro).should eq(16)
   end

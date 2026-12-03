@@ -11,3 +11,9 @@ Version: "1.7.0"
 Naming/AccessorMethodName:
   Excluded:
     - src/d3d12/command_list.cr
+
+# The generated enums keep the SDK's aliases (RESOURCE_STATE_PRESENT is
+# COMMON, ROOT_SIGNATURE_VERSION_1 is VERSION_1_0, ...).
+Lint/DuplicateEnumValue:
+  Excluded:
+    - src/d3d12/generated/enums.cr

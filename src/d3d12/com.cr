@@ -80,13 +80,13 @@ module D3D12
     # signature with the interface pointer as its first parameter.
     macro vcall(slot, proc_type, *args)
       %this = to_unsafe
-      %slot = {{slot}}
+      %slot = {{ slot }}
       %index = %slot.is_a?(Int32) ? %slot : %slot.value
-      %fn = {{proc_type}}.new(%this.as(Void**).value.as(Void**)[%index], Pointer(Void).null)
+      %fn = {{ proc_type }}.new(%this.as(Void**).value.as(Void**)[%index], Pointer(Void).null)
       {% if args.empty? %}
         %fn.call(%this)
       {% else %}
-        %fn.call(%this, {{args.splat}})
+        %fn.call(%this, {{ args.splat }})
       {% end %}
     end
   end
